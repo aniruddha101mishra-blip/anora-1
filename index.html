@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ANORA — Luxury niche fragrances crafted for those who leave a lasting impression. Artisanal perfumes inspired by French perfumery heritage." />
+  <meta name="keywords" content="ANORA, luxury perfume, niche fragrance, artisanal, French perfumery" />
+  <title>ANORA — Luxury Fragrances</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="chatbot.css" />
+  <link rel="stylesheet" href="cart.css" />
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-logo">ANORA</span>
+      <div class="loader-line"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursorFollower" aria-hidden="true"></div>
+
+  <!-- Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header id="header" role="banner">
+    <nav class="nav-container" role="navigation" aria-label="Main navigation">
+      <ul class="nav-links nav-left" role="list">
+        <li><a href="#collection" class="nav-link">Collection</a></li>
+        <li><a href="heritage.html" class="nav-link">Heritage</a></li>
+      </ul>
+      <a href="#hero" class="logo" aria-label="ANORA Home">ANORA</a>
+      <ul class="nav-links nav-right" role="list">
+        <li><a href="#journal" class="nav-link">Journal</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li>
+          <button class="cart-nav-btn" id="cartNavBtn" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 01-8 0"/>
+            </svg>
+            Cart
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+        </li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Mobile navigation">
+      <ul role="list">
+        <li><a href="#collection" class="mobile-nav-link">Collection</a></li>
+        <li><a href="heritage.html" class="mobile-nav-link">Heritage</a></li>
+        <li><a href="#journal" class="mobile-nav-link">Journal</a></li>
+        <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero" aria-label="Hero">
+      <div class="hero-bg">
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline disablepictureinpicture poster="collections/anora-1.jpeg" aria-hidden="true">
+          <source src="videos/anora.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-video-overlay" aria-hidden="true"></div>
+        <div class="hero-gradient" aria-hidden="true"></div>
+        <div class="hero-particles" id="particles" aria-hidden="true"></div>
+        <!-- Transparent touch-blocker so mobile can't tap/pause the video -->
+        <div class="hero-video-touch-block" aria-hidden="true"></div>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-headline sanskrit-headline" aria-label="सुगन्धेन शोभते व्यक्तित्वम्">
+          <span class="sanskrit-char" style="--i:0">सुगन्धेन</span><span class="sanskrit-spacer"> </span><span class="sanskrit-char" style="--i:3">शोभते</span><span class="sanskrit-spacer"> </span><span class="sanskrit-char" style="--i:5">व्यक्तित्वम्</span>
+        </h1>
+        <p class="hero-subtext reveal-up">Discover the essence of timeless luxury with ANORA.</p>
+        <div class="hero-cta reveal-up">
+          <a href="#collection" class="btn btn-primary">Explore Collection</a>
+          <a href="#notes" class="btn btn-secondary">Discover the Essence</a>
+        </div>
+      </div>
+      
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Brand Heritage -->
+    <section id="journal" class="section heritage-section" aria-labelledby="heritage-title">
+      <div class="heritage-inner">
+        <div class="heritage-visual reveal-up">
+          <div class="heritage-frame">
+            <video class="heritage-video" id="heritageVideo" autoplay muted loop playsinline disablepictureinpicture aria-label="ANORA brand heritage">
+              <source src="videos/anora-1.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <div class="heritage-text reveal-up">
+          <p class="section-eyebrow">Brand Heritage</p>
+          <h2 id="heritage-title" class="section-title">The Art of<br /><em>ANORA</em></h2>
+          <p class="heritage-sanskrit">विशिष्टजनानां कृते निर्मितम्</p>
+          <p>Designed exclusively for those who love to leave a memorable, sophisticated impression wherever they step.</p>
+          <a href="#" class="btn btn-ghost">Explore Heritage</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signature Collection -->
+    <section id="collection" class="section collection-section" aria-labelledby="collection-title">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">Signature Collection</p>
+        <h2 id="collection-title" class="section-title">The Art of Scent</h2>
+        <p class="section-subtitle">Each fragrance tells a story drawn from the finest ingredients across the world.</p>
+      </div>
+      <div class="products-grid">
+
+        <article class="product-card reveal-up" tabindex="0" aria-label="Anora Cāru fragrance">
+          <div class="product-image">
+            <img src="collections/anora-1.jpeg" alt="Anora — Cāru Eau de Parfum" class="product-photo" data-asset="caru" loading="lazy" onerror="this.style.background='rgba(200,164,106,0.1)';this.style.minHeight='300px'" />
+            <div class="product-hover-overlay">
+              <p class="product-story">A deep nocturnal journey through ancient forests and smoky temples.</p>
+              <div class="product-notes-mini">
+                <span>Oud · नीलफलम् · Dark Rose</span>
+              </div>
+            </div>
+          </div>
+          <div class="product-info">
+            <p class="product-category">Intense · Sweet · Refreshing</p>
+            <h3 class="product-name">Anora — Cāru</h3>
+            <p class="product-size">Eau de Parfum · 30ml</p>
+            <div class="product-footer">
+              <span class="product-price">₹499</span>
+              <div class="product-btns">
+                <button class="btn-add" data-product="anora-caru" aria-label="Add Anora Cāru to cart">Add to Cart</button>
+                <button class="btn-buy" data-product="anora-caru" aria-label="Buy Anora Cāru now">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="section-cta reveal-up">
+        <a href="#" class="btn btn-outline">View Full Collection</a>
+      </div>
+    </section>
+
+    <!-- Fragrance Notes Experience -->
+    <section id="notes" class="section notes-section" aria-labelledby="notes-title">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">The Scent Pyramid</p>
+        <h2 id="notes-title" class="section-title">Layers of Desire</h2>
+      </div>
+      <div class="notes-pyramid">
+        <div class="pyramid-layer" id="topNotes">
+          <button class="pyramid-btn active" data-layer="top" aria-pressed="true">
+            <span class="layer-label">Top Notes</span>
+            <span class="layer-desc">First impression · 15–30 min</span>
+          </button>
+          <div class="layer-notes" id="topContent" aria-live="polite">
+            <div class="note-tag">Bergamot</div>
+            <div class="note-tag">Black Pepper</div>
+            <div class="note-tag">Aldehydes</div>
+            <div class="note-tag">Cardamom</div>
+          </div>
+        </div>
+        <div class="pyramid-layer" id="heartNotes">
+          <button class="pyramid-btn" data-layer="heart" aria-pressed="false">
+            <span class="layer-label">Heart Notes</span>
+            <span class="layer-desc">The soul · 2–4 hours</span>
+          </button>
+          <div class="layer-notes hidden" id="heartContent" aria-live="polite">
+            <div class="note-tag">Bulgarian Rose</div>
+            <div class="note-tag">Jasmine Sambac</div>
+            <div class="note-tag">Iris Pallida</div>
+            <div class="note-tag">Orris Root</div>
+          </div>
+        </div>
+        <div class="pyramid-layer" id="baseNotes">
+          <button class="pyramid-btn" data-layer="base" aria-pressed="false">
+            <span class="layer-label">Base Notes</span>
+            <span class="layer-desc">The memory · 6–12 hours</span>
+          </button>
+          <div class="layer-notes hidden" id="baseContent" aria-live="polite">
+            <div class="note-tag">Oud Marocain</div>
+            <div class="note-tag">Sandalwood</div>
+            <div class="note-tag">Tonka Bean</div>
+            <div class="note-tag">Ambergris</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section" aria-labelledby="testimonials-title">
+      <div class="section-header reveal-up">
+        <p class="section-eyebrow">Voices</p>
+        <h2 id="testimonials-title" class="section-title">What They Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <blockquote class="testimonial-card reveal-up">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>"ANORA is not a perfume — it is an experience. Velours Noir has become my second skin. I receive compliments everywhere I go."</p>
+          <footer>
+            <cite>— Isabelle M., Paris</cite>
+          </footer>
+        </blockquote>
+        <blockquote class="testimonial-card reveal-up">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>"The craftsmanship is extraordinary. You can feel the quality from the moment you open the box. Lumière Dorée is simply divine."</p>
+          <footer>
+            <cite>— James T., London</cite>
+          </footer>
+        </blockquote>
+        <blockquote class="testimonial-card reveal-up">
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>"I've worn niche fragrances for fifteen years. ANORA stands apart. The depth, the longevity — nothing compares at this level."</p>
+          <footer>
+            <cite>— Nadia K., Dubai</cite>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="contact" class="section newsletter-section" aria-labelledby="newsletter-title">
+      <div class="newsletter-inner reveal-up">
+        <p class="section-eyebrow">Join the Circle</p>
+        <h2 id="newsletter-title" class="section-title">The Private Edit</h2>
+        <p class="newsletter-desc">Exclusive access to new launches, private events, and the art of perfumery — for those who appreciate the rare.</p>
+        <form class="newsletter-form" action="https://formspree.io/f/xwvjodqp" method="post" aria-label="Newsletter signup">
+          <label for="newsletter-email" class="sr-only">Email address</label>
+          <input type="email" id="newsletter-email" name="email" placeholder="Your email address" required autocomplete="email" />
+          <button type="submit" class="btn btn-primary">Join ANORA</button>
+        </form>
+        <p class="newsletter-disclaimer">By subscribing, you agree to receive ANORA communications. Unsubscribe anytime.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="footer-logo">ANORA</span>
+        <p>The Art of Lasting Presence</p>
+      </div>
+      <div class="footer-links" role="navigation" aria-label="Footer navigation">
+        <div class="footer-col">
+          <h4>Collection</h4>
+          <ul role="list">
+            <li><a href="#">Signature Series</a></li>
+            <li><a href="#">Limited Editions</a></li>
+            <li><a href="#">Discovery Sets</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Maison</h4>
+          <ul role="list">
+            <li><a href="#">Our Heritage</a></li>
+            <li><a href="#">The Journal</a></li>
+            <li><a href="#">Bespoke Service</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul role="list">
+            <li><a href="https://www.instagram.com/anora.lab?igsh=MTc3cjZ6dGoycWZlbw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="ANORA on Instagram">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-divider" aria-hidden="true"></div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2026 ANORA. All rights reserved.</p>
+      <div class="footer-social" aria-label="Social media links">
+        <a href="https://www.instagram.com/anora.lab?igsh=MTc3cjZ6dGoycWZlbw%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="ANORA on Instagram" class="social-link">IG</a>
+        <a href="#" aria-label="ANORA on Pinterest" class="social-link">PT</a>
+        <a href="#" aria-label="ANORA on Facebook" class="social-link">FB</a>
+      </div>
+      <div class="footer-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="cart.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="assets.js"></script>
+
+  <!-- ── Cart Backdrop ── -->
+  <div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+
+  <!-- ── Cart Drawer ── -->
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart" aria-modal="true">
+    <div class="cart-drawer-header">
+      <div>
+        <span class="cart-drawer-title">Your Cart</span>
+        <span class="cart-drawer-count" id="cartDrawerCount">(0 items)</span>
+      </div>
+      <button class="cart-close-btn" id="cartCloseBtn" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Empty state -->
+    <div class="cart-empty" id="cartEmptyState">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke-width="1"/>
+        <line x1="3" y1="6" x2="21" y2="6" stroke-width="1"/>
+        <path d="M16 10a4 4 0 01-8 0" stroke-width="1"/>
+      </svg>
+      <p class="cart-empty-title">Your cart is empty</p>
+      <p class="cart-empty-sub">Add a fragrance to begin</p>
+    </div>
+
+    <!-- Items -->
+    <div class="cart-items" id="cartItems"></div>
+
+    <!-- Footer -->
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal-row">
+        <span class="cart-subtotal-label">Subtotal</span>
+        <span class="cart-subtotal-value" id="cartSubtotal">₹0</span>
+      </div>
+      <p class="cart-shipping-note">Shipping calculated at checkout</p>
+      <button class="cart-checkout-btn" id="cartCheckoutBtn">Proceed to Checkout</button>
+      <button class="cart-continue-btn" id="cartContinueBtn">Continue Shopping</button>
+    </div>
+  </aside>
+
+  <!-- ── Toast ── -->
+  <div class="cart-toast" id="cartToast" aria-live="polite"></div>
+
+  <!-- ── Asjus Chatbot Widget ── -->
+  <!-- Toggle Button -->
+  <button class="asjus-toggle" id="asjusToggle" aria-label="Open Jus fragrance assistant">
+    <div id="ajsusBadge" class="asjus-badge"></div>
+    <!-- Chat icon -->
+    <svg class="icon-chat" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-2 10H6V10h12v2zm0-3H6V7h12v2z"/>
+    </svg>
+    <!-- Close icon -->
+    <svg class="icon-close" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+    </svg>
+  </button>
+
+  <!-- Chat Window -->
+  <div class="asjus-window" id="asjusWindow" role="dialog" aria-label="Jus Fragrance Assistant">
+    <!-- Header -->
+    <div class="asjus-header">
+      <div class="asjus-avatar">A</div>
+      <div class="asjus-header-info">
+        <div class="asjus-header-name">Jus</div>
+        <div class="asjus-header-status">Online · Anora Fragrance Assistant</div>
+      </div>
+      <button class="asjus-minimize" id="asjusMinimize" aria-label="Close chat">✕</button>
+    </div>
+
+    <!-- Progress -->
+    <div class="asjus-progress" id="asjusProgress"></div>
+
+    <!-- Messages -->
+    <div class="asjus-messages" id="asjusMessages" aria-live="polite"></div>
+
+    <!-- Options -->
+    <div class="asjus-options" id="asjusOptions" style="display:none"></div>
+
+    <!-- Multi-select confirm -->
+    <button class="asjus-confirm-btn" id="asjusConfirm">Confirm Selection ✦</button>
+
+    <!-- Text input row -->
+    <div class="asjus-input-row">
+      <input class="asjus-text-input" id="asjusInput" type="text" placeholder="Type your answer…" autocomplete="off" style="display:none" />
+      <button class="asjus-send-btn" id="ajsusSend" aria-label="Send" style="display:none">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+      </button>
+    </div>
+  </div>
+</body>
+</html>

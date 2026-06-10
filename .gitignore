@@ -1,0 +1,30 @@
+# Kiro IDE files
+.kiro/
+
+# VSCode settings
+.vscode/
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node (if ever used)
+node_modules/
+npm-debug.log*
+
+# Secrets
+.env
+.env.local
+
+# Build output
+dist/
+build/
+
+# Explicitly ensure media folders are NEVER ignored
+!videos/
+!videos/**
+!collections/
+!collections/**
+!artofmaking/
+!artofmaking/**

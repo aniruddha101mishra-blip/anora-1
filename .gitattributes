@@ -1,0 +1,29 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Treat all images as binary — never corrupt with line-ending changes
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.svg  binary
+
+# Treat all video/audio as binary
+*.mp4  binary
+*.webm binary
+*.mov  binary
+*.avi  binary
+*.mp3  binary
+*.wav  binary
+
+# Treat fonts as binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.eot   binary
+
+# Treat PDFs as binary
+*.pdf binary

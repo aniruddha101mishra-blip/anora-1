@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — ANORA Orders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- Login Screen -->
+  <div class="admin-login" id="adminLogin">
+    <div class="login-card">
+      <div class="login-logo">ANORA</div>
+      <p class="login-sub">Admin Dashboard</p>
+      <div class="login-field">
+        <label class="login-label" for="adminPass">Password</label>
+        <input class="login-input" id="adminPass" type="password" placeholder="Enter admin password" />
+      </div>
+      <button class="login-btn" id="loginBtn">Enter Dashboard</button>
+      <p class="login-error" id="loginError" style="display:none">Incorrect password.</p>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="admin-dashboard" id="adminDashboard" style="display:none">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-logo">ANORA</div>
+      <nav class="admin-nav">
+        <a href="#" class="admin-nav-item active">
+          <span>📋</span> All Orders
+        </a>
+        <a href="index.html" class="admin-nav-item" target="_blank">
+          <span>🛍️</span> View Store
+        </a>
+        <a href="#" class="admin-nav-item" id="logoutBtn">
+          <span>🚪</span> Logout
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main content -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 class="admin-page-title">Orders</h1>
+          <p class="admin-page-sub" id="adminOrderCount">Loading…</p>
+        </div>
+        <div class="admin-topbar-actions">
+          <input class="admin-search" id="adminSearch" type="search" placeholder="Search by Order ID or Name…" />
+          <select class="admin-filter" id="statusFilter">
+            <option value="">All Statuses</option>
+            <option value="Payment Verification Pending">Pending</option>
+            <option value="Payment Approved">Approved</option>
+            <option value="Payment Rejected">Rejected</option>
+            <option value="Processing">Processing</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+          </select>
+          <button class="admin-export-btn" id="exportBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="admin-stats" id="adminStats">
+        <div class="stat-card">
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-label">Total Orders</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statPending">0</div>
+          <div class="stat-label">Pending Verification</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statApproved">0</div>
+          <div class="stat-label">Approved</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statRevenue">₹0</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Date</th>
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Items</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <tr><td colspan="8" class="admin-loading">Loading orders…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="admin-modal-backdrop" id="adminModalBackdrop" style="display:none">
+    <div class="admin-modal" id="adminModal">
+      <div class="admin-modal-header">
+        <h2 class="admin-modal-title" id="modalTitle">Order Details</h2>
+        <button class="admin-modal-close" id="adminModalClose">✕</button>
+      </div>
+      <div class="admin-modal-body" id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — ANORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="co-header">
+    <a href="index.html" class="co-logo">ANORA</a>
+    <div class="co-header-steps">
+      <span class="co-step active" id="stepIndicator1">Cart</span>
+      <span class="co-step-divider">—</span>
+      <span class="co-step active" id="stepIndicator2">Details</span>
+      <span class="co-step-divider">—</span>
+      <span class="co-step" id="stepIndicator3">Payment</span>
+    </div>
+  </header>
+
+  <main class="co-main" id="coMain">
+
+    <!-- ── STEP 1 & 2: Details + Cart ── -->
+    <div class="co-layout" id="pageCheckout">
+
+      <!-- Left Column -->
+      <div class="co-left">
+
+        <!-- Cart Summary -->
+        <section class="co-card" id="cartSummarySection">
+          <h2 class="co-card-title">Order Summary</h2>
+          <div id="coCartItems" class="co-cart-items"></div>
+          <div class="co-cart-totals">
+            <div class="co-total-row">
+              <span class="co-total-label">Subtotal</span>
+              <span class="co-total-value" id="coSubtotal">₹0</span>
+            </div>
+            <div class="co-total-row">
+              <span class="co-total-label">Shipping</span>
+              <span class="co-total-value co-free">Free</span>
+            </div>
+            <div class="co-total-row co-grand">
+              <span class="co-total-label">Total</span>
+              <span class="co-total-value" id="coTotal">₹0</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customer Details -->
+        <section class="co-card">
+          <h2 class="co-card-title">Your Details</h2>
+          <form id="checkoutForm" novalidate>
+            <div class="co-field">
+              <label class="co-label" for="co-name">Full Name <span class="co-req">*</span></label>
+              <input class="co-input" id="co-name" name="name" type="text" placeholder="Your full name" required autocomplete="name" />
+            </div>
+            <div class="co-field-row">
+              <div class="co-field">
+                <label class="co-label" for="co-phone">Phone Number <span class="co-req">*</span></label>
+                <input class="co-input" id="co-phone" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required autocomplete="tel" />
+              </div>
+              <div class="co-field">
+                <label class="co-label" for="co-email">Email <span class="co-opt">(optional)</span></label>
+                <input class="co-input" id="co-email" name="email" type="email" placeholder="you@email.com" autocomplete="email" />
+              </div>
+            </div>
+            <div class="co-field">
+              <label class="co-label" for="co-address">Full Address <span class="co-req">*</span></label>
+              <input class="co-input" id="co-address" name="address" type="text" placeholder="House no., Street, Landmark" required autocomplete="street-address" />
+            </div>
+            <div class="co-field-row">
+              <div class="co-field">
+                <label class="co-label" for="co-city">City <span class="co-req">*</span></label>
+                <input class="co-input" id="co-city" name="city" type="text" placeholder="City" required />
+              </div>
+              <div class="co-field">
+                <label class="co-label" for="co-state">State <span class="co-req">*</span></label>
+                <input class="co-input" id="co-state" name="state" type="text" placeholder="State" required />
+              </div>
+              <div class="co-field">
+                <label class="co-label" for="co-pin">PIN Code <span class="co-req">*</span></label>
+                <input class="co-input" id="co-pin" name="pin" type="text" placeholder="PIN" required maxlength="6" inputmode="numeric" />
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Right Column: Payment -->
+      <div class="co-right">
+        <section class="co-card co-payment-card">
+          <h2 class="co-card-title">Payment</h2>
+
+          <!-- Payment Method Toggle -->
+          <div class="co-pay-methods">
+            <button class="co-pay-method-btn active" id="btnMethodCashfree" data-method="cashfree">
+              <span class="co-pay-method-icon">💳</span>
+              <span>Card / UPI / NetBanking</span>
+              <span class="co-pay-method-badge">Powered by Cashfree</span>
+            </button>
+            <button class="co-pay-method-btn" id="btnMethodUpi" data-method="upi">
+              <span class="co-pay-method-icon">📱</span>
+              <span>Manual UPI Transfer</span>
+              <span class="co-pay-method-badge">Scan &amp; Pay</span>
+            </button>
+          </div>
+
+          <!-- ── Cashfree Section ── -->
+          <div id="sectionCashfree">
+            <div class="co-cashfree-info">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              <p>Pay securely with Credit/Debit Card, UPI, Net Banking, or Wallets via Cashfree.</p>
+            </div>
+            <div class="co-cashfree-amount">
+              <span class="co-amount-label">Amount to Pay</span>
+              <span class="co-amount-value" id="coPayAmountCashfree">₹0</span>
+            </div>
+            <button class="co-place-order-btn" id="placeOrderBtnCashfree" type="button">
+              <span id="placeOrderTextCashfree">Pay Now via Cashfree</span>
+              <div class="co-spinner" id="placeOrderSpinnerCashfree" style="display:none"></div>
+            </button>
+            <p class="co-secure-note">🔒 256-bit encrypted · PCI DSS compliant</p>
+          </div>
+
+          <!-- ── Manual UPI Section ── -->
+          <div id="sectionUpi" style="display:none">
+            <div class="co-qr-wrap">
+              <div class="co-qr-frame">
+                <img id="coQrImg" src="qr-code.png" alt="PhonePe QR Code" class="co-qr-img"
+                  onerror="this.style.display='none'; document.getElementById('coQrPlaceholder').style.display='flex';" />
+                <div class="co-qr-placeholder" id="coQrPlaceholder" style="display:none">
+                  <span>QR Code</span>
+                  <small>Add your PhonePe QR image as qr-code.png</small>
+                </div>
+              </div>
+              <div class="co-upi-id-wrap">
+                <span class="co-upi-label">UPI ID</span>
+                <span class="co-upi-id" id="coUpiId">your-upi@phonepe</span>
+                <button class="co-upi-copy" id="copyUpiBtn" aria-label="Copy UPI ID">Copy</button>
+              </div>
+              <div class="co-amount-due">
+                <span class="co-amount-label">Pay Exactly</span>
+                <span class="co-amount-value" id="coPayAmount">₹0</span>
+              </div>
+            </div>
+
+            <ol class="co-instructions">
+              <li><span class="co-step-num">1</span> Scan the QR code or use the UPI ID above</li>
+              <li><span class="co-step-num">2</span> Pay the exact amount shown</li>
+              <li><span class="co-step-num">3</span> Take a screenshot of the payment confirmation</li>
+              <li><span class="co-step-num">4</span> Upload the screenshot below</li>
+              <li><span class="co-step-num">5</span> Click "Place Order"</li>
+            </ol>
+
+            <div class="co-upload-section">
+              <label class="co-label">Payment Screenshot <span class="co-req">*</span></label>
+              <div class="co-upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload payment screenshot">
+                <div class="co-upload-inner" id="uploadInner">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                  </svg>
+                  <p class="co-upload-text">Click or drag to upload</p>
+                  <p class="co-upload-hint">JPG, JPEG, PNG · Max 10MB</p>
+                </div>
+                <img id="screenshotPreview" class="co-screenshot-preview" alt="Payment screenshot preview" style="display:none" />
+              </div>
+              <input type="file" id="screenshotInput" accept=".jpg,.jpeg,.png" style="display:none" aria-hidden="true" />
+              <p class="co-upload-error" id="uploadError" style="display:none">Please upload your payment screenshot to continue.</p>
+              <button class="co-remove-screenshot" id="removeScreenshot" style="display:none">✕ Remove</button>
+            </div>
+
+            <button class="co-place-order-btn" id="placeOrderBtn" type="button">
+              <span id="placeOrderText">Place Order</span>
+              <div class="co-spinner" id="placeOrderSpinner" style="display:none"></div>
+            </button>
+            <p class="co-secure-note">🔒 Your payment screenshot is stored securely</p>
+          </div>
+
+        </section>
+      </div>
+    </div>
+
+    <!-- ── SUCCESS PAGE ── -->
+    <div class="co-success-page" id="pageSuccess" style="display:none">
+      <div class="co-success-card">
+        <div class="co-success-icon">✦</div>
+        <h1 class="co-success-title">Order Placed</h1>
+        <p class="co-success-subtitle">Payment Verification Pending</p>
+        <div class="co-success-details">
+          <div class="co-success-row">
+            <span class="co-success-label">Order ID</span>
+            <span class="co-success-value" id="successOrderId">—</span>
+          </div>
+          <div class="co-success-row">
+            <span class="co-success-label">Name</span>
+            <span class="co-success-value" id="successName">—</span>
+          </div>
+          <div class="co-success-row">
+            <span class="co-success-label">Amount Paid</span>
+            <span class="co-success-value" id="successAmount">—</span>
+          </div>
+          <div class="co-success-row">
+            <span class="co-success-label">Status</span>
+            <span class="co-success-value co-status-pending">Payment Verification Pending</span>
+          </div>
+        </div>
+        <p class="co-success-msg">Your order has been received and payment verification is in progress. We'll contact you on your provided number/email once confirmed.</p>
+        <a href="index.html" class="co-back-btn">Back to Shop</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Cashfree JS SDK -->
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+  <!-- Firebase SDKs -->
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="checkout.js"></script>
+</body>
+</html>

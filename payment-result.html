@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Result — ANORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="checkout.css" />
+  <style>
+    .pr-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .pr-checking {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .pr-checking-spinner {
+      width: 48px; height: 48px;
+      border: 2px solid rgba(200,164,106,0.15);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .pr-checking-text {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: rgba(200,164,106,0.6);
+      font-weight: 300;
+    }
+  </style>
+</head>
+<body>
+  <div class="pr-wrap">
+    <div class="pr-checking" id="prChecking">
+      <div class="pr-checking-spinner"></div>
+      <p class="pr-checking-text">Verifying payment…</p>
+    </div>
+
+    <!-- Result rendered here by JS -->
+    <div class="co-success-page" id="prResult" style="display:none; width:100%">
+      <div class="co-success-card" id="prCard"></div>
+    </div>
+  </div>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module">
+    import { db } from './firebase-config.js';
+    import { collection, query, where, getDocs, updateDoc } from
+      'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+    const params    = new URLSearchParams(window.location.search);
+    const orderId   = params.get('order_id');
+    const prChecking = document.getElementById('prChecking');
+    const prResult   = document.getElementById('prResult');
+    const prCard     = document.getElementById('prCard');
+
+    async function verifyAndRender() {
+      if (!orderId) { renderFailed('No order ID found.'); return; }
+
+      // Poll Cashfree order status via our serverless function
+      try {
+        const res  = await fetch(`/.netlify/functions/get-order-status?order_id=${encodeURIComponent(orderId)}`);
+        const data = await res.json();
+        const status = data?.order_status || 'UNKNOWN';
+
+        // Update Firestore
+        try {
+          const snap = await getDocs(query(collection(db, 'orders'), where('cashfreeOrderId', '==', orderId)));
+          if (!snap.empty) {
+            const statusMap = { SUCCESS: 'Payment Approved', FAILED: 'Payment Failed', PENDING: 'Payment Pending' };
+            await updateDoc(snap.docs[0].ref, {
+              orderStatus: statusMap[status] || status,
+              cashfreeStatus: status,
+            });
+          }
+        } catch (_) {}
+
+        if (status === 'PAID' || status === 'SUCCESS') {
+          renderSuccess(data);
+        } else if (status === 'FAILED' || status === 'USER_DROPPED') {
+          renderFailed('Your payment was not completed. Please try again.');
+        } else {
+          renderPending(data);
+        }
+      } catch (err) {
+        renderPending({ order_id: orderId });
+      }
+    }
+
+    function renderSuccess(data) {
+      prChecking.style.display = 'none';
+      prResult.style.display = 'flex';
+      // Clear cart
+      localStorage.removeItem('anora_cart');
+      prCard.innerHTML = `
+        <div class="co-success-icon">✦</div>
+        <h1 class="co-success-title">Payment Successful</h1>
+        <p class="co-success-subtitle">Order Confirmed</p>
+        <div class="co-success-details">
+          <div class="co-success-row">
+            <span class="co-success-label">Order ID</span>
+            <span class="co-success-value">${esc(data.order_id || orderId)}</span>
+          </div>
+          <div class="co-success-row">
+            <span class="co-success-label">Amount</span>
+            <span class="co-success-value">₹${Number(data.order_amount || 0).toLocaleString('en-IN')}</span>
+          </div>
+          <div class="co-success-row">
+            <span class="co-success-label">Status</span>
+            <span class="co-success-value" style="color:#7ecb8a">Payment Approved ✓</span>
+          </div>
+        </div>
+        <p class="co-success-msg">Your fragrance is on its way. We'll reach out to you shortly with shipping details.</p>
+        <a href="index.html" class="co-back-btn">Back to Shop</a>
+      `;
+    }
+
+    function renderPending(data) {
+      prChecking.style.display = 'none';
+      prResult.style.display = 'flex';
+      prCard.innerHTML = `
+        <div class="co-success-icon" style="border-color:rgba(232,184,75,0.5);color:#e8b84b">⏳</div>
+        <h1 class="co-success-title" style="color:#e8b84b">Payment Pending</h1>
+        <p class="co-success-subtitle">Verification in progress</p>
+        <div class="co-success-details">
+          <div class="co-success-row">
+            <span class="co-success-label">Order ID</span>
+            <span class="co-success-value">${esc(data.order_id || orderId)}</span>
+          </div>
+          <div class="co-success-row">
+            <span class="co-success-label">Status</span>
+            <span class="co-success-value co-status-pending">Payment Verification Pending</span>
+          </div>
+        </div>
+        <p class="co-success-msg">Your order has been received. Payment is being verified and we'll confirm shortly.</p>
+        <a href="index.html" class="co-back-btn">Back to Shop</a>
+      `;
+    }
+
+    function renderFailed(msg) {
+      prChecking.style.display = 'none';
+      prResult.style.display = 'flex';
+      prCard.innerHTML = `
+        <div class="co-success-icon" style="border-color:rgba(220,80,80,0.5);color:#dc5050">✕</div>
+        <h1 class="co-success-title" style="color:#dc5050">Payment Failed</h1>
+        <div class="co-success-details">
+          <div class="co-success-row">
+            <span class="co-success-label">Order ID</span>
+            <span class="co-success-value">${esc(orderId || '—')}</span>
+          </div>
+        </div>
+        <p class="co-success-msg">${esc(msg)}</p>
+        <a href="checkout.html" class="co-back-btn">Try Again</a>
+      `;
+    }
+
+    function esc(s) {
+      return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    verifyAndRender();
+  </script>
+</body>
+</html>
